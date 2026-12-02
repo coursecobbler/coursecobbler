@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateEpisodeDto } from './dto/create-episode.dto';
 import { UpdateEpisodeDto } from './dto/update-episode.dto';
 import type { Episode } from './entities/episode.entity';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class EpisodesService {
@@ -29,6 +30,8 @@ export class EpisodesService {
     return episodeIndex;
   }
 
+  constructor(private readonly prisma: PrismaService) {}
+
   create(createEpisodeDto: CreateEpisodeDto) {
     // 1. build a new Episode: server sets id, version, requiredRegions; DTO gives title, mediaFile
     const episode: Episode = {
@@ -45,7 +48,7 @@ export class EpisodesService {
   }
 
   findAll() {
-    return this.episodes;
+    return this.prisma.episode.findMany();
   }
 
   findOne(id: string) {
