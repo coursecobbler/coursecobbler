@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Episode {
+  id              String   @id @default(uuid())
+  version         Int      @default(1)
+  title           String
+  mediaFile       String   @map("media_file")
+  requiredRegions Json     @default("[]") @map("required_regions")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@map("episodes")
+}
