@@ -9,18 +9,16 @@ type RegionListProps = {
     time:number;
     onSeek:(seconds:number)=>void;
 };
+
 // Export the function and take the props in
 export function RegionList({regions, time, onSeek}:RegionListProps){
-
-
-
 
 // Return the <ul>, moved over from Player
 return(
 <ul>
             {regions.map((region) => {
 
-                const isActive = time >= region.start && time <= region.end;
+                const isActive = time >= region.start && time < region.end;
 
                 return (
                 <li key={region.id} className={isActive ? styles.regionActive : styles.region}>
