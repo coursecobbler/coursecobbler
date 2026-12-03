@@ -4,9 +4,9 @@ import {useRef, useState} from "react";
 import {useCurrentTime} from  "../hooks/useCurrentTime"
 import {useDuration} from  "../hooks/useDuration"
 import {formatTime} from "../lib/formatTime";
-import {toPercent} from "../lib/toPercent";
 import {vttText} from "../lib/vtt";
 import {RegionList} from "./RegionList"
+import {MediaTrack} from "./MediaTrack"
 import type {Episode} from "../lib/episode"
 
 import styles from "./Player.module.css"
@@ -20,7 +20,6 @@ export function Player({mediaUrl, episode}:PlayerProps){
     const videoRef = useRef<HTMLVideoElement>(null);
     const time = useCurrentTime(videoRef);
     const duration = useDuration(videoRef);
-    const progressPercent = toPercent(time, duration);
     const [captionURL, setCaptionURL] = useState<string|null>(null);
 
     const handleGenerate = async () => {
@@ -77,24 +76,7 @@ export function Player({mediaUrl, episode}:PlayerProps){
             <video ref={videoRef} src={mediaUrl} controls width={640} >
             {captionURL && <track kind="captions" src={captionURL} srcLang="en" label="English" default/>}
             </video>
-            <div className={styles.mediaTrackContainer}>
-                <div className={styles.mediaTrack}>
-                    {duration > 0 && episode.requiredRegions.map((region) => {
-
-                
-                const regionStart = toPercent(region.start,duration);
-                const regionWidth = toPercent( (region.end - region.start),duration);
-                
-
-                return (
-                    <div key={region.id} className={`${styles.mandatoryRegion} ${styles.mediaTrackAttribute}`} style={{left:`${regionStart}%`, width:`${regionWidth}%`}}></div>
-                );
-            })}
-                   {duration > 0 && (
-                     <div className={`${styles.mediaTrackProgress} ${styles.mediaTrackAttribute}`} style={{width:`${progressPercent}%`}}></div>
-                   )}
-                </div>
-            </div>
+            <MediaTrack regions={episode.requiredRegions} duration={duration} time={time}/>
               {captionURL && <a href={captionURL} download="transcript.vtt">Download Transcript</a>}
             <p>Time: {formatTime(time)}</p>
             <p>Total Duration: {formatTime(duration)}</p>
