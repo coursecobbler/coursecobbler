@@ -67,7 +67,9 @@ export function Player({mediaUrl, episode}:PlayerProps){
         const video = videoRef.current;
         if (!video) return;
         video.currentTime = seconds;
-        video.play();
+        video.play().catch((err)=>{
+                    console.error("Play failed:", err);            // interrupted or blocked playback lands here
+                });
     }
 
     return ( 
