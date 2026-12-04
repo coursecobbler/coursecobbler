@@ -1,4 +1,5 @@
 import {
+  UseGuards,
   Controller,
   Get,
   Post,
@@ -8,6 +9,7 @@ import {
   Delete,
   HttpCode,
 } from '@nestjs/common';
+import { ApiKeyGuard } from '../auth/api-key.guard';
 import { EpisodesService } from './episodes.service';
 import { CreateEpisodeDto } from './dto/create-episode.dto';
 import { UpdateEpisodeDto } from './dto/update-episode.dto';
@@ -15,7 +17,7 @@ import { UpdateEpisodeDto } from './dto/update-episode.dto';
 @Controller('episodes')
 export class EpisodesController {
   constructor(private readonly episodesService: EpisodesService) {}
-
+  @UseGuards(ApiKeyGuard)
   @Post()
   create(@Body() createEpisodeDto: CreateEpisodeDto) {
     return this.episodesService.create(createEpisodeDto);
