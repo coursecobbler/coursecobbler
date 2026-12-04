@@ -1,6 +1,8 @@
 node_modules
 .next
+.env
 .env*.local
+!.env.example
 next-env.d.ts
 .vscode
 .DS_Store
@@ -8,3 +10,8 @@ next-env.d.ts
 apps/podcast/public/thumbs/
 dist
 *.tsbuildinfo
+
+# stray tsc output next to .ts sources (real builds go to dist/)
+apps/*/src/**/*.js
+apps/*/src/**/*.d.ts
+**/*.js.map
