@@ -32,28 +32,25 @@ export class EpisodesService {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  create(createEpisodeDto: CreateEpisodeDto) {
-    // 1. build a new Episode: server sets id, version, requiredRegions; DTO gives title, mediaFile
-    const episode: Episode = {
-      id: crypto.randomUUID(),
-      version: 1,
-      title: createEpisodeDto.title,
-      mediaFile: createEpisodeDto.mediaFile,
-      requiredRegions: [],
-    };
-    // 2. add it to this.episodes
-    this.episodes.push(episode);
-    // 3. return it
-    return episode;
-  }
+  async create(createEpisodeDto: CreateEpisodeDto) {
+  // 1. ask Prisma to insert a row; the DB fills id, version, requiredRegions, createdAt
+  const episode = await this.prisma.episode.create({
+    data: createEpisodeDto,
+  });
+  // 2. return the row the database actually saved
+  return episode;
+}
 
   findAll() {
     return this.prisma.episode.findMany();
   }
 
-  findOne(id: string) {
-    const episodeIndex = this.indexOrThrow(id);
-    return this.episodes[episodeIndex];
+  async findOne(id: string) {
+    const episode = await this.prisma.episode.findUnique({where:{id}});
+    if(!episode){
+      throw new NotFoundException(`Episode ${id} not found`);
+    }
+    return episode;
   }
 
   update(id: string, updateEpisodeDto: UpdateEpisodeDto) {
