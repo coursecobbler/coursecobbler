@@ -1,7 +1,7 @@
 generator client {
-  provider      = "prisma-client"
-  output        = "../src/generated/prisma"
-  moduleFormat  = "cjs"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
@@ -9,12 +9,38 @@ datasource db {
 }
 
 model Episode {
-  id              String   @id @default(uuid())
-  version         Int      @default(1)
+  id              String        @id @default(uuid())
+  version         Int           @default(1)
   title           String
-  mediaFile       String   @map("media_file")
-  requiredRegions Json     @default("[]") @map("required_regions")
-  createdAt       DateTime @default(now()) @map("created_at")
+  mediaFile       String        @map("media_file")
+  requiredRegions Json          @default("[]") @map("required_regions")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  passingScore    Int?          @map("passing_score")
+  interaction     Interaction[]
 
   @@map("episodes")
+}
+
+enum InteractionType {
+  CHOICE
+  TRUE_FALSE
+  REQUIRED_READING
+}
+
+model Interaction {
+  id        String          @id @default(uuid())
+  episodeId String          @map("episode_id")
+  episode   Episode         @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  time      Float
+  type      InteractionType
+  config    Json
+  required  Boolean         @default(true)
+  scored    Boolean         @default(false)
+  points    Float           @default(1)
+  source    String          @default("author")
+  status    String          @default("approved")
+  createdAt DateTime        @default(now()) @map("created_at")
+
+  @@index([episodeId])
+  @@map("interactions")
 }
