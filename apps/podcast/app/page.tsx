@@ -18,7 +18,7 @@ export default async function PodcastHome(){
         <main>
             <h1>{episode.title}</h1>
             <p>Turn your podcast into a full blown scorm course. Quizzes, completion, and all.</p>
-            <Player episode={episode} mediaUrl={`${BASE_PATH}/${episode.mediaFile}`}/>
+            <Player interactions={interactions} episode={episode} mediaUrl={`${BASE_PATH}/${episode.mediaFile}`}/>
         </main>
     );
 }

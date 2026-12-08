@@ -1,10 +1,10 @@
 "use client"
 
-import {useRef, useState} from "react";
+import {useRef, useState, useEffect} from "react"
 import {useCurrentTime} from  "../hooks/useCurrentTime"
 import {useDuration} from  "../hooks/useDuration"
-import {formatTime} from "../lib/formatTime";
-import {vttText} from "../lib/vtt";
+import {formatTime} from "../lib/formatTime"
+import {vttText} from "../lib/vtt"
 import {RegionList} from "./RegionList"
 import {MediaTrack} from "./MediaTrack"
 import type {Episode, Interaction} from "../lib/episode"
@@ -22,7 +22,16 @@ export function Player({mediaUrl, episode, interactions}:PlayerProps){
     const time = useCurrentTime(videoRef);
     const duration = useDuration(videoRef);
     const [captionURL, setCaptionURL] = useState<string|null>(null);
+    const [answeredIds, setAnsweredIds] =  useState<string[]>([]);
+    const dueInteraction = interactions.find(i=> time >= i.time && !answeredIds.includes(i.id));
 
+     useEffect(()=>{
+        if(!dueInteraction) return;
+        const video = videoRef.current;
+        if(!video) return;
+        video.pause();
+    }, [dueInteraction]);
+    
     const handleGenerate = async () => {
             //    (wrapped in try/catch → console.error)
              try {
@@ -54,6 +63,7 @@ export function Player({mediaUrl, episode, interactions}:PlayerProps){
 
                         // 8. store it in state
                         setCaptionURL(vttURL);
+                       
                         
                     
                     
