@@ -89,6 +89,8 @@ export function Player({mediaUrl, episode, interactions}:PlayerProps){
             </video>
             <MediaTrack regions={episode.requiredRegions} duration={duration} time={time}/>
               {captionURL && <a href={captionURL} download="transcript.vtt">Download Transcript</a>}
+                {dueInteraction && <p>{String(dueInteraction.config.question)}</p>}
+            
             <p>Time: {formatTime(time)}</p>
             <p>Total Duration: {formatTime(duration)}</p>
             <RegionList regions={episode.requiredRegions} time={time} onSeek={handleSeek}/>
