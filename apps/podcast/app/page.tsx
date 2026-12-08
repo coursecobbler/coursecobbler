@@ -1,11 +1,19 @@
 import {BASE_PATH} from "../lib/basePath";
 import {Player} from "../components/Player";
-import type {Episode} from "../lib/episode";
+import type {Episode,Interaction} from "../lib/episode";
 import episodeData from "../data/cobbler.json";
 
 const episode:Episode = episodeData;
 
-export default function PodcastHome(){
+export default async function PodcastHome(){
+    const apiUrl = process.env.API_URL;
+    const episodeId = process.env.EPISODE_ID;
+
+    if (!apiUrl || !episodeId) throw new Error('API_URL or EPISODE_ID is not set');
+    const res = await fetch(`${apiUrl}/episodes/${episodeId}/interactions`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const interactions: Interaction[] = await res.json();
+
     return(
         <main>
             <h1>{episode.title}</h1>

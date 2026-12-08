@@ -7,16 +7,17 @@ import {formatTime} from "../lib/formatTime";
 import {vttText} from "../lib/vtt";
 import {RegionList} from "./RegionList"
 import {MediaTrack} from "./MediaTrack"
-import type {Episode} from "../lib/episode"
+import type {Episode, Interaction} from "../lib/episode"
 
 import styles from "./Player.module.css"
 
 type PlayerProps = {
     episode:Episode;
     mediaUrl:string;
+    interactions:Interaction[];
 };
 
-export function Player({mediaUrl, episode}:PlayerProps){
+export function Player({mediaUrl, episode, interactions}:PlayerProps){
     const videoRef = useRef<HTMLVideoElement>(null);
     const time = useCurrentTime(videoRef);
     const duration = useDuration(videoRef);
