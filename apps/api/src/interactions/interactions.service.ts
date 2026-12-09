@@ -28,12 +28,17 @@ export class InteractionsService {
     return interaction;
   }
 
-  findAll(episodeId: string) {
+  async findAll(episodeId: string) {
     // 1. find interactions where episodeId matches, ordered by time
-    return this.prisma.interaction.findMany({
+    const interactions = await this.prisma.interaction.findMany({
       where: { episodeId },
       orderBy: { time: 'asc' },
     });
+    const interactionsClean = interactions.map((interaction)=>{ 
+      const {answerIndex, ...safeConfig} = interaction.config as Record<string, unknown>;
+      return {...interaction,config:safeConfig};
+    });
+    return interactionsClean;
   }
 
   findOne(id: number) {
