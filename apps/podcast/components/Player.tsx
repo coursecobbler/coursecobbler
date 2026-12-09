@@ -96,6 +96,11 @@ export function Player({mediaUrl, episode, interactions}:PlayerProps){
         });
     }
 
+    // 5. pull options out of the due interaction's config
+    const optionsArray = dueInteraction?.config.options;
+    // 6. not an array? use an empty one
+    const options = Array.isArray(optionsArray)? optionsArray:[];
+    
     
     return ( 
         <div className={styles.videoBlock}>
@@ -104,7 +109,12 @@ export function Player({mediaUrl, episode, interactions}:PlayerProps){
             </video>
             <MediaTrack regions={episode.requiredRegions} duration={duration} time={time}/>
               {captionURL && <a href={captionURL} download="transcript.vtt">Download Transcript</a>}
-              {dueInteraction && <p onClick={handleAnswer}>{String(dueInteraction.config.question)}</p>}
+              {dueInteraction &&  
+                <div>
+                    <p>{String(dueInteraction.config.question)}</p>
+                    {options.map((option, index)=><button key={index} type="button" onClick={handleAnswer}>{String(option)}</button>)}
+                </div>
+              }
             
             <p>Time: {formatTime(time)}</p>
             <p>Total Duration: {formatTime(duration)}</p>
