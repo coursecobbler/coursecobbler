@@ -7,6 +7,8 @@ import {formatTime} from "../lib/formatTime"
 import {vttText} from "../lib/vtt"
 import {RegionList} from "./RegionList"
 import {MediaTrack} from "./MediaTrack"
+import {InteractionCard} from "./InteractionCard"
+
 import type {Episode, Interaction} from "../lib/episode"
 
 import styles from "./Player.module.css"
@@ -108,13 +110,9 @@ export function Player({mediaUrl, episode, interactions}:PlayerProps){
             {captionURL && <track kind="captions" src={captionURL} srcLang="en" label="English" default/>}
             </video>
             <MediaTrack regions={episode.requiredRegions} duration={duration} time={time}/>
-              {captionURL && <a href={captionURL} download="transcript.vtt">Download Transcript</a>}
-              {dueInteraction &&  
-                <div>
-                    <p>{String(dueInteraction.config.question)}</p>
-                    {options.map((option, index)=><button key={index} type="button" onClick={handleAnswer}>{String(option)}</button>)}
-                </div>
-              }
+                {captionURL && <a href={captionURL} download="transcript.vtt">Download Transcript</a>}
+                {dueInteraction &&  <InteractionCard onAnswer={handleAnswer} question={String(dueInteraction.config.question)} options={options}/>}
+            
             
             <p>Time: {formatTime(time)}</p>
             <p>Total Duration: {formatTime(duration)}</p>
