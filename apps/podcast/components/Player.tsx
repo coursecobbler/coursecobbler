@@ -78,10 +78,25 @@ export function Player({mediaUrl, episode, interactions}:PlayerProps){
         if (!video) return;
         video.currentTime = seconds;
         video.play().catch((err)=>{
-                    console.error("Play failed:", err);            // interrupted or blocked playback lands here
+                    console.error("Play failed:", err);
                 });
     }
 
+    const handleAnswer = ()=>{
+        // 1. no dueInteraction? stop
+        if (!dueInteraction) return;
+        // 2. add its id to answeredIds (new array, never push)
+        setAnsweredIds([...answeredIds, dueInteraction.id]);
+        // 3. grab the video (ref + guard)
+        const video = videoRef.current;
+        if (!video) return;
+        // 4. play it, with a .catch
+        video.play().catch((err)=>{
+            console.error("Play failed:", err);
+        });
+    }
+
+    
     return ( 
         <div className={styles.videoBlock}>
             <video ref={videoRef} src={mediaUrl} controls width={640} >
@@ -89,7 +104,7 @@ export function Player({mediaUrl, episode, interactions}:PlayerProps){
             </video>
             <MediaTrack regions={episode.requiredRegions} duration={duration} time={time}/>
               {captionURL && <a href={captionURL} download="transcript.vtt">Download Transcript</a>}
-                {dueInteraction && <p>{String(dueInteraction.config.question)}</p>}
+              {dueInteraction && <p onClick={handleAnswer}>{String(dueInteraction.config.question)}</p>}
             
             <p>Time: {formatTime(time)}</p>
             <p>Total Duration: {formatTime(duration)}</p>
