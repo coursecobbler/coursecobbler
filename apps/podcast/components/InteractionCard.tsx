@@ -3,7 +3,7 @@ import { useId, useEffect, useRef } from "react";
 type InteractionCardProps = {
     question:string;
     options:unknown[];
-    onAnswer:()=>void;
+    onAnswer:(index:number)=>void;
 };
 
 export function InteractionCard({question,options,onAnswer}:InteractionCardProps){
@@ -24,7 +24,7 @@ export function InteractionCard({question,options,onAnswer}:InteractionCardProps
     return(  
         <dialog ref={dialogRef} onClose={openDialog} aria-labelledby={questionId} onCancel={(e) => e.preventDefault()}>
             <p id={questionId}>{question}</p>
-            {options.map((option, index)=><button key={index} type="button" onClick={()=>onAnswer()}>{String(option)}</button>)}
+            {options.map((option, index)=><button key={index} type="button" onClick={()=>onAnswer(index)}>{String(option)}</button>)}
         </dialog>
     );
 }

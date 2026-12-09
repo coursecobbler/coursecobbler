@@ -84,7 +84,8 @@ export function Player({mediaUrl, episode, interactions}:PlayerProps){
                 });
     }
 
-    const handleAnswer = ()=>{
+    const handleAnswer = (optionIndex:number)=>{
+        console.log("index is:",optionIndex);
         // 1. no dueInteraction? stop
         if (!dueInteraction) return;
         // 2. add its id to answeredIds (new array, never push)
