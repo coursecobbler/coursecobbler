@@ -14,8 +14,15 @@ export function InteractionCard({question,options,onAnswer}:InteractionCardProps
         if (!dialog || dialog.open) return;
         dialog.showModal();
     },[]);
+
+    const openDialog = () => {
+        const dialog = dialogRef.current;
+        if (!dialog || dialog.open) return;
+        dialog.showModal();
+    };
+
     return(  
-        <dialog ref={dialogRef} aria-labelledby={questionId} onCancel={(e) => e.preventDefault()}>
+        <dialog ref={dialogRef} onClose={openDialog} aria-labelledby={questionId} onCancel={(e) => e.preventDefault()}>
             <p id={questionId}>{question}</p>
             {options.map((option, index)=><button key={index} type="button" onClick={()=>onAnswer()}>{String(option)}</button>)}
         </dialog>
