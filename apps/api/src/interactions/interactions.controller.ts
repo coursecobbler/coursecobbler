@@ -2,6 +2,7 @@ import { UseGuards, Controller, Get, Post, Body, Param } from '@nestjs/common';
 import { ApiKeyGuard } from '../auth/api-key.guard';
 import { InteractionsService } from './interactions.service';
 import { CreateInteractionDto } from './dto/create-interaction.dto';
+import { AnswerInteractionDto } from './dto/answer-interaction.dto';
 
 @Controller('episodes/:episodeId/interactions')
 export class InteractionsController {
@@ -19,4 +20,15 @@ export class InteractionsController {
   findAll(@Param('episodeId') episodeId: string) {
     return this.interactionsService.findAll(episodeId);
   }
+
+  @Post(':id/answer')
+  answer( 
+    @Param('episodeId')episodeId:string,
+    @Param('id')id:string,
+    @Body()answerInteractionDto: AnswerInteractionDto
+  )
+  {
+    return this.interactionsService.answer(episodeId, id, answerInteractionDto.optionIndex);
+  }
+
 }

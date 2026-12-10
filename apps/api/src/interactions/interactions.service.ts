@@ -52,4 +52,23 @@ export class InteractionsService {
   remove(id: number) {
     return `This action removes a #${id} interaction`;
   }
+
+  // 1. async answer(episodeId, id, optionIndex), all typed
+  async answer(episodeId:string, id:string, optionIndex:number){
+    // 2. find the interaction with this id AND this episodeId
+    const interaction = await this.prisma.interaction.findFirst({
+      where: { id: id, episodeId: episodeId},
+    });
+    // 3. not found? throw NotFoundException
+    if (!interaction) {
+      throw new NotFoundException(`Interaction ${id} belonging to episode id ${episodeId} not found`);
+    }
+    // 4. pull answerIndex out of config
+    const answerIndex = (interaction.config as Record<string,unknown>).answerIndex;
+    // 5. compare optionIndex to answerIndex
+    const correct = answerIndex === optionIndex;
+    // 6. return { correct }
+    return {correct}
+  }
+
 }
